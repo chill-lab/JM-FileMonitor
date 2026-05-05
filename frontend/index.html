@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>JM 知识管理面板</title>
+  <!-- 启动 splash 的内联样式必须放在所有外部 CSS 之前，否则首屏白屏期间看不到 -->
+  <style>
+    html, body { margin: 0; padding: 0; background: #f5f6fa; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif; }
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #f6f8ff 0%, #eef2ff 50%, #f0fdfa 100%);
+      color: #334155; transition: opacity .3s ease, visibility .3s;
+    }
+    #splash.gone { opacity: 0; visibility: hidden; }
+    .splash-logo { font-size: 56px; margin-bottom: 16px; }
+    .splash-title { font-size: 22px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+    .splash-sub { font-size: 13px; color: #64748b; margin-bottom: 22px; }
+    .splash-spinner {
+      width: 38px; height: 38px; border: 3px solid #e2e8f0;
+      border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .splash-status { margin-top: 20px; font-size: 12px; color: #94a3b8; min-height: 18px; }
+  </style>
+  <!-- 本地打包的 vendor 资源（医院离线环境必须本地化，不能走 CDN） -->
+  <link rel="stylesheet" href="./vendor/element-plus.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 启动 splash：白屏期/Vue 未挂载期展示，避免用户盯着白屏没反应 -->
+  <div id="splash">
+    <div class="splash-logo">🗂️</div>
+    <div class="splash-title">JM 知识管理面板</div>
+    <div class="splash-sub">正在启动，请稍候…</div>
+    <div class="splash-spinner"></div>
+    <div class="splash-status" id="splash-status">初始化界面…</div>
+  </div>
+  <div id="app"></div>
+  <script src="./vendor/vue.global.prod.js"></script>
+  <script src="./vendor/element-plus.full.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
