@@ -1,4 +1,7 @@
 # JM-FileMonitor
+[![Release](https://img.shields.io/github/release/chill-lab/JM-FileMonitor.svg)](https://github.com/chill-lab/JM-FileMonitor/releases)
+[![Downloads](https://img.shields.io/github/downloads/chill-lab/JM-FileMonitor/total)](https://github.com/chill-lab/JM-FileMonitor/releases)
+[![Last Commit](https://img.shields.io/github/last-commit/chill-lab/JM-FileMonitor.svg)](https://github.com/chill-lab/JM-FileMonitor/commits/main)
 
 > **本地知识管理工具** - 专为医院非技术人员设计的文档监控与检索系统
 
